@@ -132,3 +132,51 @@
 > **Prueba/Práctica que lo impide.** La prueba manual hecha por alguien distinto al autor, probando con y sin la aplicación instalada. Queda como tarea del Sprint 4 abrir el enlace web de Waze cuando la app no esté disponible.
 
 --- 
+
+# Estrategias de pruebas de equipo – Sprint 4
+
+## I. Flujos críticos
+
+> **1. Flujo A.** La importación masiva de pedidos desde un archivo CSV hacia Firebase, con estado "pendiente". (Si los pedidos no llegan a Firebase o llegan con otro estado, el despachador no los ve en la tabla de pendientes y no se pueden asignar).
+>
+> **2. Flujo B.** La lectura y validación del archivo CSV antes de importarlo. (Si una fila mal escrita se importa sin avisar, entran pedidos con direcciones o datos incorrectos y se pierden entregas).
+>
+> **3. Flujo C.** El inicio de sesión con Firebase Authentication y las reglas de seguridad de la base de datos. (Si la autenticación falla o las reglas están abiertas, cualquier persona puede leer o modificar pedidos).
+>
+> **4. Flujo D.** El control de acceso por roles: cada usuario solo entra a sus páginas y funciones. (Si un motorista accede al panel del despachador, podría ver o reasignar paquetes de otros).
+
+## II. Niveles de prueba para cada flujo
+
+> **1. Flujo A (CSV - Firebase).** Prueba de Integración. Verificar mediante código que al importar un archivo de 20 pedidos, Firebase recibe los 20 registros, cada uno con el estado "pendiente" escrito exactamente igual que lo espera la tabla de pendientes, y que aparecen en el panel web.
+>
+> **2. Flujo B (lectura del CSV).** Prueba Unitaria. Como es solo lógica de texto y listas, se escribe una prueba rápida que verifique: "dado un archivo de 10 filas donde 2 tienen datos incompletos, la función devuelve 8 pedidos válidos y un reporte de las 2 filas con error". También se prueba con un archivo vacío, con columnas faltantes y con direcciones que llevan comas, tildes y la letra ñ.
+>
+> **3. Flujo C (autenticación y reglas de Firebase).** Prueba de Integración. Se verifica que la app y Firebase Authentication hablen bien entre sí: un usuario válido inicia sesión, uno con contraseña incorrecta es rechazado, y las reglas de seguridad no permiten leer ni escribir pedidos sin sesión iniciada.
+>
+> **4. Flujo D (roles y permisos).** Prueba Unitaria para la lógica de permisos: "dado el rol 'motorista', la función solo permite las pantallas del motorista, y dado el rol 'despachador', permite el panel web". Se complementa con una Prueba de Integración que intenta leer datos con el rol equivocado y comprueba que Firebase los rechaza.
+
+## III. Pruebas manuales
+
+**Qué se prueba a mano.** La interfaz web con el área de carga de archivos y el botón de importación (que se vea bien, que muestre los mensajes de error y el resultado de la importación); el recorrido de cada rol al iniciar sesión, viendo que cada uno solo encuentra sus páginas y funciones; el intento de entrar a una página de otro rol escribiendo la dirección directamente; y una revisión rápida de los botones de Waze y Google Maps de la HU-11 para comprobar que no se rompieron con los cambios de sesión, simulando la vista móvil.
+
+**Quién lo hace.** Un integrante distinto al que hizo el código. Nunca el autor del código. Por ejemplo, quien programó la carga del CSV prueba los roles, y quien programó los roles prueba la importación.
+
+## IV. Defectos encontrados en el Sprint 4
+
+### Defecto 1: Pedidos importados que no aparecían en la tabla de pendientes
+
+> **Descripción.** La función de importación guardaba el estado como "Pendiente" con mayúscula, mientras que la tabla de pendientes filtra por "pendiente" en minúscula. Los pedidos sí estaban en Firebase, pero el despachador no los veía. Es el mismo punto de acoplamiento que ya identificamos en el documento de arquitectura: el nombre del estado está repetido en varios lugares.
+>
+> **Prueba/Práctica que lo impide.** La prueba de integración del Flujo A, que compara el estado guardado con el valor que usa la tabla. Además, se define una sola constante compartida para los estados de un pedido, para no escribirlos a mano en cada archivo.
+
+### Defecto 2: Direcciones con comas partían la fila del CSV
+
+> **Descripción.** La lectura separaba cada línea con un simple corte por comas. Una dirección como "Col. Escalón, Calle 5, San Salvador" se dividía en varias columnas y desplazaba el teléfono y el nombre del cliente. Además, algunas tildes y la ñ se veían con símbolos raros cuando el archivo venía de Excel.
+>
+> **Prueba/Práctica que lo impide.** La prueba unitaria del Flujo B con direcciones entre comillas, tildes y ñ. Se usa una librería para leer CSV en lugar de separar el texto a mano y se fija la codificación UTF-8 al leer.
+
+### Defecto 3: Un motorista podía entrar al panel del despachador escribiendo la URL
+
+> **Descripción.** La restricción por roles solo ocultaba los botones del menú en la interfaz. Si el motorista escribía la dirección del panel directamente, la página cargaba y mostraba los pedidos. Se detectó en la prueba manual y es el defecto más grave del sprint.
+>
+> **Prueba/Práctica que lo impide.** La prueba de integración del Flujo D, que intenta leer pedidos con el rol equivocado y espera un rechazo de Firebase. Los permisos se validan en las reglas de seguridad de Firebase y en la lógica de rutas, no solo ocultando elementos de la interfaz. La revisión por pares incluye preguntar "¿qué pasa si alguien entra por otra ruta?".
