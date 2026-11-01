@@ -2,7 +2,7 @@
 **Equipo:** Los Linuxeros
 
 ## Enlaces de transparencia
-* **Aplicación desplegada (Producción):** [Pegar URL aquí]
+* **Aplicación desplegada (Producción):** https://trazzasv.web.app/
 * **Tablero del Equipo (4 columnas):** https://canva.link/kjxqsecwxfnc36f
 * **Pipeline CI/CD (GitHub Actions):** https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/actions
 
