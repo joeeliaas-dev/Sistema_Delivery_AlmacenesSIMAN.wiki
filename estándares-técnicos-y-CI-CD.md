@@ -35,14 +35,6 @@
 
 # Estrategias de pruebas de equipo – Sprint 2
 
-| Carné | Nombre |
-|-------|--------|
-| 20255871 | Joel Steven Elías Esperanza |
-| 20255795 | Jonathan Daniel López Arévalo |
-| 20255022 | Cristián Xavier González Mejía |
-| 20255662 | Andrea Sofía Torres Hernández |
-| 20255812 | Alejandro Andrés Sura Campos |
-
 ## I. Flujos críticos
 
 > **1. Flujo A:** El botón "Entregado" de la app móvil: abre la cámara, comprime la foto, la sube a Firebase Storage y guarda la URL generada en el registro del pedido. (Si la foto no queda ligada al pedido, no hay evidencia de la entrega y el cliente puede reclamar).
