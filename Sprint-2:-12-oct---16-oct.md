@@ -42,25 +42,27 @@
 ---
 
 ## 3. Sprint Review
-* **Sesión y Fecha:** Sesión 1 (Viernes 9 de octubre) | **Timebox:** Máx. 1 hora
-* **Historias Terminadas (100% DoD):** `HU-3`, `HU-4`, `HU-5`
-* **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna.
-* **Feedback de interesados y ajustes al Product Backlog:**
-  * * 1. Al usar la app en vivo se comprobó que el motorista ve su lista filtrada por ID y que los botones “fallido” y “entregado” cambian el estado del pedido. Se observó que parte de la lógica y los datos de prueba dependían de un script local (pedidos.py) y no de Firebase.
-    * 2. Ajuste al backlog: el Sprint 2 incluye corregir la base de datos puesta en Firebase, y se priorizan HU-6 (Monitoreo de la operación) y HU-8 (Evidencia fotográfica), que dependen de los botones de estado de HU-4/HU-5. *
+
+- **Sesión y Fecha:** Sesión 1 (Viernes 16 de octubre) | **Timebox:** Máx. 1 hora
+- **Historias Terminadas (100% DoD):** `HU-8`
+- **Historias NO Terminadas (Vuelven al Product Backlog):** `HU-6` (parcial). La parte de leer la colección de pedidos y filtrar solo el día actual pasa al Sprint 3.
+- **Feedback de interesados y ajustes al Product Backlog:**
+  - *Al usar la app en vivo se probó el ciclo completo: el motorista presiona "Entregado", toma la foto, firma y comenta, y la evidencia queda ligada al pedido en Firebase. Al cancelar la foto el pedido ya no cambia de estado. Antes de cerrar se detectaron tres defectos, que se corrigieron: el bloqueo por permiso de cámara negado, el cambio de estado sin foto y los nombres de campo distintos entre app y web.*
+  - *Ajuste al backlog: el Sprint 3 prioriza HU-2 (asignación manual) y HU-9 (algoritmo de agrupación). También se mueve a HU-6 la tarea de conectar la vista web a la colección de pedidos y filtrar por el día actual.*
 
 ---
 
 ## 4. Sprint Retrospective
-* **Sesión y Fecha:** Sesión 1 (Viernes 9 de octubre) | **Timebox:** Máx. 45 minutos
-* **Diagnóstico rápido:**
-  1. *Tiempo desde la idea hasta el usuario:* 5 días (del 5 al 9 de octubre).
-  2. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* Es la primera retrospectiva con historias de usuario. Se aprovechó lo dejado en el Sprint 0: tablero Kanban, repositorio en GitHub y entorno de despliegue en Firebase.
-  3. *¿Pudimos decir que algo no estaría listo sin consecuencias?:* Parcialmente. Se identificó que el parche local no cumplía el DoD, pero se detectó al cierre y no al inicio del trabajo..
-* **Inspección del Sprint:**
-  * **Qué mantener:** El tablero Kanban con tareas de ≤ 1 día, y probar los clics y documentar el resultado como evidencia..
-  * **Qué mejorar:** 
-     * Proceso: Se usó un script local de Python (pedidos.py) como parche, y el sistema dependió de una sola computadora en lugar de la nube.
-     * Personas: Se integró código, que solo entendía quien lo hizo, y eso trabó al resto del equipo.
-* **Compromiso de Mejora (Adaptación para el Sprint 2):**
-  > **Desde el lunes 12 de octubre, ningún código entra a la rama principal sin revisión por pares de otro integrante que pueda explicarlo sin su autor, y ninguna historia se marca como Hecha si lee o guarda en archivos locales en vez de Firebase. Esto se verifica con una prueba de integración y se refleja en los Criterios 1 y 3 de la DoD.**
+
+- **Sesión y Fecha:** Sesión 1 (Viernes 16 de octubre) | **Timebox:** Máx. 45 minutos
+- **Diagnóstico rápido:**
+  - i. *Tiempo desde la idea hasta el usuario:* 5 días (del 12 al 16 de octubre).
+  - ii. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* Se aplicó la mejora acordada. La base de datos se corrigió para usar Firebase en lugar del script local, y las pruebas las hizo un integrante distinto al autor del código.
+  - iii. *¿Pudimos decir que algo no estaría listo sin consecuencias?:* Sí. Al probar el ciclo logístico completo se detectó que el pedido cambiaba a "entregado" sin foto. El equipo no lo dio por terminado hasta corregirlo.
+- **Inspección del Sprint:**
+  - **Qué mantener:** Las pruebas manuales hechas por alguien distinto al autor, y probar el ciclo logístico completo en el móvil, que fue lo que destapó el defecto más grave.
+  - **Qué mejorar:**
+    - *Proceso:* Los casos de permiso de cámara negado y de foto cancelada se probaron al final del sprint. Además, app y web usaban nombres distintos para el mismo campo (el de la URL de la foto) y las fotos no se veían.
+    - *Herramientas:* Los nombres de los campos de la base de datos no estaban documentados en un solo lugar.
+- **Compromiso de Mejora (Adaptación para el Sprint 3):**
+  > *Desde el lunes 19 de octubre, los nombres de los campos de la base de datos quedan documentados en un solo lugar y deben ser iguales en la app y en la web. Además, ningún pedido cambia de estado hasta que Firebase confirme que su evidencia quedó guardada. Se verifica con las pruebas de integración de los flujos A y D, y se refleja en el DoD actualizado.*
