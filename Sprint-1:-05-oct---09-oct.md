@@ -27,7 +27,7 @@
 | **Jueves** | Sí | [Cierre de pruebas cruzadas y PRs] | Ninguno |
 
 * **Fotos y evidencias:**
-![alt](url)
+![Review](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles1.jpeg)
 ---
 
 ## 3. Sprint Review
