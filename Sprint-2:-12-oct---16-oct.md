@@ -22,6 +22,15 @@
 - **¿Cómo se hará el trabajo?:** Tareas descompuestas a ≤ 1 día en el [Tablero Kanban](https://canva.link/vu11a91j04e2kfs). 
 ---
 
+## 2. Bitácora de Daily Scrum – Sprint 2
+
+| Día y fecha | ¿En ruta al Sprint Goal? | Ajustes al plan de las próximas 24 horas (Coordinación entre Developers) | Impedimentos detectados (Para resolver después del Daily) |
+| :--- | :---: | :--- | :--- |
+| **Día 1 (Lun 12/10)** | Sí | Tras la Sprint Planning, iniciamos la integración del botón “Entregado” con la cámara del celular, la compresión de la imagen (de ~4 MB a menos de 500 KB) y su subida a Firebase Storage (**Flujo A**), además de los campos de firma obligatoria y comentarios opcionales de máximo 200 caracteres (**Flujo C**). | **Defecto 1 detectado:** Al probar en el celular y negar el permiso de cámara al presionar “Entregado”, la aplicación se traba sin mostrar ningún mensaje y el botón queda sin respuesta, obligando a cerrar la app. |
+| **Día 2 (Mar 13/10)** | En riesgo | Ajustamos el plan para agregar un mensaje que explique por qué se necesita la cámara y cómo habilitarla en la configuración. Hoy programaremos la restricción de cambio de estado (**Flujo B**) y sus pruebas unitarias para casos de foto cancelada, vacía o subida fallida por falta de señal. | **Defecto 2 detectado (El más grave del sprint):** Al probar el ciclo logístico completo, notamos que si el motorista cancela la foto o falla la subida por mala señal, el pedido igual cambia a “entregado”, dejando entregas sin evidencia. |
+| **Día 3 (Mié 14/10)** | En riesgo | Corregimos la lógica del Flujo B y la prueba de integración del Flujo A para que el estado cambie a “entregado” únicamente después de que Firebase confirme que la URL de la foto fue guardada. Hoy conectamos el monitoreo en la web publicada en Firebase Hosting (**Flujo D**). | **Defecto 3 detectado:** Las fotos sí suben a Firebase, pero el despachador no las ve en la web porque la app guarda la URL de la foto en un campo con un nombre y la web la busca con otro (punto de acoplamiento en el documento de pedidos). |
+| **Día 4 (Jue 15/10)** | Sí | Corregimos la base de datos en Firebase, documentamos los nombres de los campos en un solo lugar para mantener iguales la app y la web, y ejecutamos las pruebas manuales cruzadas (quien programó la cámara prueba firma y comentarios; quien programó la web prueba el ciclo completo en el celular con permisos aceptados y negados). | Ninguno. Las pruebas unitarias y de integración de los Flujos A, B, C y D pasan en verde y la web en Firebase Hosting actualiza estados y fotos sin recargar. Listos para la Sprint Review de mañana. |
+
 ## 3. Sprint Review
 
 - **Sesión y Fecha:** Sesión 1 (Viernes 16 de octubre) | **Timebox:** Máx. 1 hora
