@@ -4,7 +4,7 @@
 ---
 
 ## 1. Sprint Planning
-* **Sesión y Fecha:** Sesión [X] ([Fecha]) | **Timebox:** Máx. 2 horas
+* **Sesión y Fecha:** Sesión 1 (Domingo 4 de octubre) | **Timebox:** Máx. 2 horas
 * **¿Por qué es valioso este sprint? (Sprint Goal):**
   > *El motorista podrá ver en el celulcar la lsita de entregas pendientes filtrada por su ID y marcar cada envío como "entregado" o "fallido", con el cambio reflejado en Firebase.*
 * **¿Qué se puede hacer? (Seleccionado por los Developers según el "Clima de Ayer"):**
