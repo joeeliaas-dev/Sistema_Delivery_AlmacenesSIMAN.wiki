@@ -43,7 +43,7 @@
 ---
 
 ## 3. Sprint Review
-* **Sesión y Fecha:** Sesión 1 (Viernes 9 de octubre) | **Timebox:** Máx. 1 hora
+* **Sesión y Fecha:** Sesión 2 (Viernes 9 de octubre) | **Timebox:** Máx. 1 hora
 * **Historias Terminadas (100% DoD):** `HU-3`, `HU-4`, `HU-5`
 * **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna.
 * **Feedback de interesados y ajustes al Product Backlog:**
@@ -53,7 +53,7 @@
 ---
 
 ## 4. Sprint Retrospective
-* **Sesión y Fecha:** Sesión 1 (Viernes 9 de octubre) | **Timebox:** Máx. 45 minutos
+* **Sesión y Fecha:** Sesión 3 (Viernes 9 de octubre) | **Timebox:** Máx. 45 minutos
 * **Diagnóstico rápido:**
   1. *Tiempo desde la idea hasta el usuario:* 5 días (del 5 al 9 de octubre).
   2. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* Es la primera retrospectiva con historias de usuario. Se aprovechó lo dejado en el Sprint 0: tablero Kanban, repositorio en GitHub y entorno de despliegue en Firebase.
