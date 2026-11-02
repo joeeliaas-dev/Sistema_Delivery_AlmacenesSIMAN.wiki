@@ -8,3 +8,4 @@
 * [[Sprint 2|Sprint 2: 12 oct - 16 oct]]
 * [[Sprint 3|Sprint 3: 19 oct - 23 oct]]
 * [[Sprint 4|Sprint 4: 26 oct - 30 oct]]
+* [[Ceremonias (imagenes)|Ceremonias (imagenes)]]
