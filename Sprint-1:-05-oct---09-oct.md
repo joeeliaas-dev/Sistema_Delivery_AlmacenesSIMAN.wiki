@@ -6,14 +6,24 @@
 ## 1. Sprint Planning
 * **Sesión y Fecha:** Sesión [X] ([Fecha]) | **Timebox:** Máx. 2 horas
 * **¿Por qué es valioso este sprint? (Sprint Goal):**
-  > *[Una oración que explique qué nueva capacidad tendrá el usuario sobre la ruta del esqueleto caminante]*
+  > *El motorista podrá ver en el celulcar la lsita de entregas pendientes filtrada por su ID y marcar cada envío como "entregado" o "fallido", con el cambio reflejado en Firebase.*
 * **¿Qué se puede hacer? (Seleccionado por los Developers según el "Clima de Ayer"):**
-  * **Capacidad asumida:** [X] historias / [X] puntos.
-  * `HU-X`: [Título] — *Responsable: [Nombre] | Revisor DoD: [Nombre]*
+  * **Capacidad asumida:** 3 historias / 3 puntos.
+  * `HU-3`: Visualización de itinerario —  | Revisor DoD: Cristian González*
     * **Criterios de aceptación:**
-      1. *Dado* [contexto], *cuando* [acción], *entonces* [resultado verificable].
-      2. *Dado* [contexto], *cuando* [acción], *entonces* [resultado verificable].
-      3. *Dado* [contexto], *cuando* [acción], *entonces* [resultado verificable].
+      1. Dado que la app móvil está conectada a Firebase, cuando el motorista carga la pantalla principal, entonces visualiza una lista plana de entregas pendientes.
+      2. Dado que hay varios motoristas simulados, cuando el usuario entra, entonces la lista filtra y muestra solo los paquetes asignados a su ID.
+      3. Dado que se pierde la conexión a internet, cuando el motorista abre la app, entonces el sistema carga la última lista guardada en caché.
+* `HU-4`: Reporte de anomalías —  | Revisor DoD: Joel Elías*
+    * **Criterios de aceptación:**
+      1. Dado un paquete en estado pendiente, cuando el motorista presiona “fallido”, entonces el estado se actualiza en Firebase.
+      2. Dado un reporte exitoso, cuando la base de datos confirma el cambio, entonces la app notifica al usuario del éxito de la acción.
+      3. Dado que el botón fue presionado, cuando la pantalla se recarga, entonces el pedido desaparece visualmente de la lista de pendientes.
+* `HU-5`: Confirmación de entrega —  | Revisor DoD: Andrea Torres*
+    * **Criterios de aceptación:**
+      1. Dado una entrega exitosa, cuando el motorista presiona “entregado”, entonces el estado cambia a “entregado” en la base central.
+      2. Dado que el estado se actualiza, cuando el motorista vuelve a la vista principal, entonces el envío ya no es visible en su itinerario.
+      3. Dado un fallo de red, cuando el motorista confirma la entrega, entonces la app encola el cambio para enviarlo a Firebase al recuperar señal.
 * **¿Cómo se hará el trabajo?:** Tareas descompuestas a $\le$ 1 día en el [Tablero Kanban](Enlace).
 
 ---
@@ -32,23 +42,25 @@
 ---
 
 ## 3. Sprint Review
-* **Sesión y Fecha:** Sesión [Y] (Viernes [Fecha]) | **Timebox:** Máx. 1 hora
+* **Sesión y Fecha:** Sesión 1 (Viernes 9 de octubre) | **Timebox:** Máx. 1 hora
 * **URL inspeccionada en vivo:** [Enlace a Firebase Hosting]
-* **Historias Terminadas (100% DoD):** `HU-X`, `HU-Y`.
-* **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna / `HU-Z`.
+* **Historias Terminadas (100% DoD):** `HU-3`, `HU-4`, `HU-5`
+* **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna.
 * **Feedback de interesados y ajustes al Product Backlog:**
-  * *[Qué se observó al usar la aplicación en vivo y cómo se reordenó el backlog para el próximo sprint]*
+  * * 1. Al usar la app en vivo se comprobó que el motorista ve su lista filtrada por ID y que los botones “fallido” y “entregado” cambian el estado del pedido. Se observó que parte de la lógica y los datos de prueba dependían de un script local (pedidos.py) y no de Firebase.
+      2. Ajuste al backlog: el Sprint 2 incluye corregir la base de datos puesta en Firebase, y se priorizan HU-6 (Monitoreo de la operación) y HU-8 (Evidencia fotográfica), que dependen de los botones de estado de HU-4/HU-5. *
 
 ---
 
 ## 4. Sprint Retrospective
-* **Sesión y Fecha:** Sesión [Y] (Viernes [Fecha]) | **Timebox:** Máx. 45 minutos
+* **Sesión y Fecha:** Sesión 1 (Viernes 9 de octubre) | **Timebox:** Máx. 45 minutos
 * **Diagnóstico rápido:**
-  1. *Tiempo desde la idea hasta el usuario:* [Ej. 4 días].
-  2. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* [Ej. Se aplicó la mejora acordada en el sprint pasado].
-  3. *¿Pudimos decir que algo no estaría listo sin consecuencias?:* [Sí, transparencia en el check-in].
+  1. *Tiempo desde la idea hasta el usuario:* 5 días (del 5 al 9 de octubre).
+  2. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* Es la primera retrospectiva con historias de usuario. Se aprovechó lo dejado en el Sprint 0: tablero Kanban, repositorio en GitHub y entorno de despliegue en Firebase.
+  3. *¿Pudimos decir que algo no estaría listo sin consecuencias?:* Parcialmente. Se identificó que el parche local no cumplía el DoD, pero se detectó al cierre y no al inicio del trabajo..
 * **Inspección del Sprint:**
-  * **Qué mantener:** [Práctica que funcionó].
-  * **Qué mejorar:** [Problema detectado en proceso, personas o herramientas].
+  * **Qué mantener:** El tablero Kanban con tareas de ≤ 1 día, y probar los clics y documentar el resultado como evidencia..
+  * **Qué mejorar:** Proceso: Se usó un script local de Python (pedidos.py) como parche, y el sistema dependió de una sola computadora en lugar de la nube.
+Personas: Se integró código, que solo entendía quien lo hizo, y eso trabó al resto del equipo.
 * **Compromiso de Mejora (Adaptación para el Sprint [N+1]):**
-  > **[Escribir la acción concreta y verificable que entra en vigor el lunes siguiente + actualización de la DoD]**
+  > **Desde el lunes 12 de octubre, ningún código entra a la rama principal sin revisión por pares de otro integrante que pueda explicarlo sin su autor, y ninguna historia se marca como Hecha si lee o guarda en archivos locales en vez de Firebase. Esto se verifica con una prueba de integración y se refleja en los Criterios 1 y 3 de la DoD.**
