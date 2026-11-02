@@ -24,7 +24,7 @@
       1. Dado una entrega exitosa, cuando el motorista presiona “entregado”, entonces el estado cambia a “entregado” en la base central.
       2. Dado que el estado se actualiza, cuando el motorista vuelve a la vista principal, entonces el envío ya no es visible en su itinerario.
       3. Dado un fallo de red, cuando el motorista confirma la entrega, entonces la app encola el cambio para enviarlo a Firebase al recuperar señal.
-* **¿Cómo se hará el trabajo?:** Tareas descompuestas a $\le$ 1 día en el [Tablero Kanban](Enlace).
+* **¿Cómo se hará el trabajo?:** Tareas descompuestas a $\le$ 1 día en el [Tablero Kanban](https://canva.link/vu11a91j04e2kfs).
 
 ---
 
