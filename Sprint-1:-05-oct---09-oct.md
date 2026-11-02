@@ -48,7 +48,7 @@
 * **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna.
 * **Feedback de interesados y ajustes al Product Backlog:**
   * * 1. Al usar la app en vivo se comprobó que el motorista ve su lista filtrada por ID y que los botones “fallido” y “entregado” cambian el estado del pedido. Se observó que parte de la lógica y los datos de prueba dependían de un script local (pedidos.py) y no de Firebase.
-      2. Ajuste al backlog: el Sprint 2 incluye corregir la base de datos puesta en Firebase, y se priorizan HU-6 (Monitoreo de la operación) y HU-8 (Evidencia fotográfica), que dependen de los botones de estado de HU-4/HU-5. *
+     * 2. Ajuste al backlog: el Sprint 2 incluye corregir la base de datos puesta en Firebase, y se priorizan HU-6 (Monitoreo de la operación) y HU-8 (Evidencia fotográfica), que dependen de los botones de estado de HU-4/HU-5. *
 
 ---
 
@@ -60,7 +60,8 @@
   3. *¿Pudimos decir que algo no estaría listo sin consecuencias?:* Parcialmente. Se identificó que el parche local no cumplía el DoD, pero se detectó al cierre y no al inicio del trabajo..
 * **Inspección del Sprint:**
   * **Qué mantener:** El tablero Kanban con tareas de ≤ 1 día, y probar los clics y documentar el resultado como evidencia..
-  * **Qué mejorar:** Proceso: Se usó un script local de Python (pedidos.py) como parche, y el sistema dependió de una sola computadora en lugar de la nube.
-Personas: Se integró código, que solo entendía quien lo hizo, y eso trabó al resto del equipo.
-* **Compromiso de Mejora (Adaptación para el Sprint [N+1]):**
+  * **Qué mejorar:** 
+     * Proceso: Se usó un script local de Python (pedidos.py) como parche, y el sistema dependió de una sola computadora en lugar de la nube.
+     * Personas: Se integró código, que solo entendía quien lo hizo, y eso trabó al resto del equipo.
+* **Compromiso de Mejora (Adaptación para el Sprint 2):**
   > **Desde el lunes 12 de octubre, ningún código entra a la rama principal sin revisión por pares de otro integrante que pueda explicarlo sin su autor, y ninguna historia se marca como Hecha si lee o guarda en archivos locales en vez de Firebase. Esto se verifica con una prueba de integración y se refleja en los Criterios 1 y 3 de la DoD.**
