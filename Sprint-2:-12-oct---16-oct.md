@@ -33,7 +33,7 @@
 
 ## 3. Sprint Review
 
-- **Sesión y Fecha:** Sesión 1 (Viernes 16 de octubre) | **Timebox:** Máx. 1 hora
+- **Sesión y Fecha:** Sesión 2 (Viernes 16 de octubre) | **Timebox:** Máx. 1 hora
 - **Historias Terminadas (100% DoD):** `HU-8`
 - **Historias NO Terminadas (Vuelven al Product Backlog):** `HU-6` (parcial). La parte de leer la colección de pedidos y filtrar solo el día actual pasa al Sprint 3.
 - **Feedback de interesados y ajustes al Product Backlog:**
@@ -44,7 +44,7 @@
 
 ## 4. Sprint Retrospective
 
-- **Sesión y Fecha:** Sesión 1 (Viernes 16 de octubre) | **Timebox:** Máx. 45 minutos
+- **Sesión y Fecha:** Sesión 3 (Viernes 16 de octubre) | **Timebox:** Máx. 45 minutos
 - **Diagnóstico rápido:**
   - i. *Tiempo desde la idea hasta el usuario:* 5 días (del 12 al 16 de octubre).
   - ii. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* Se aplicó la mejora acordada. La base de datos se corrigió para usar Firebase en lugar del script local, y las pruebas las hizo un integrante distinto al autor del código.
