@@ -28,13 +28,16 @@
 
 ---
 
-## 2. Bitácora de Daily Scrum (Sincronización de 15 min)
-| Día | ¿En ruta al Sprint Goal? | Coordinación para las próximas 24h | Impedimentos detectados |
+## 2. Bitácora de Daily Scrum – Sprint 1
+* **Timebox:** 15 minutos diarios.
+* **Propósito:** Inspeccionar el avance hacia el Sprint Goal y ajustar el plan de las próximas 24 horas (sin caer en reportes de estado ni resolver problemas técnicos dentro de los 15 minutos).
+
+| Día y Fecha | ¿En ruta al Sprint Goal? | Ajustes al plan de las próximas 24 horas (Coordinación entre Developers) | Impedimentos detectados (Para resolver después del Daily) |
 | :--- | :---: | :--- | :--- |
-| **Lunes** | Sí | [Acuerdo del equipo] | Ninguno |
-| **Martes** | Sí | [Acuerdo del equipo] | [Si hubo bloqueo] |
-| **Miércoles** | Riesgo | [Ajuste del plan tras check-in de medio sprint] | [Si hubo bloqueo] |
-| **Jueves** | Sí | [Cierre de pruebas cruzadas y PRs] | Ninguno |
+| **Día 1 (Lun 05/10)** | Sí | Tras la Sprint Planning, iniciamos la estructura de la pantalla principal de la app móvil (`app.js` y `styles.css`) y la lógica para filtrar el itinerario por ID del motorista (**Flujo B**). | Aún no está lista la conexión definitiva en la nube con Firebase; se usará temporalmente un script local de Python (`pedidos.py`) con datos de prueba para no frenar el diseño de la interfaz. |
+| **Día 2 (Mar 06/10)** | En riesgo | Ajustamos el plan para programar los botones de cambio de estado a `"entregado"` y `"fallido"` (**Flujo A**) y escribir la prueba unitaria del filtro de lista (10 paquetes mezclados $\rightarrow$ devuelve 3 del `'Motorista 01'`). | **Defecto 2 detectado:** Se integraron fragmentos de código (incluyendo código generado por IA) cuya lógica solo entiende quien lo subió, trabando al resto del equipo al intentar conectar los componentes. |
+| **Día 3 (Mié 07/10)** | En riesgo | Acordamos refactorizar las funciones confusas y aplicar estrictamente la revisión por pares (*Code Review*): ningún PR se aprueba si el código no es legible por sí solo. Iniciamos pruebas de sincronización hacia Firebase (**Flujo C**). | **Defecto 1 detectado:** Depender de `pedidos.py` hace que el sistema solo corra en una computadora local, poniendo en riesgo el criterio 3 de la DoD (tener la web desplegada y accesible en la nube). |
+| **Día 4 (Jue 08/10)** | Sí | Reemplazamos el uso local por la lectura/escritura contra Firebase y ejecutamos las pruebas manuales cruzadas (un integrante distinto al autor verifica en simulador móvil el diseño *responsive*, la barra de progreso y los filtros de búsqueda). | Ninguno. Queda pendiente formalizar en la Retrospectiva de mañana el bloqueo definitivo a scripts locales y a PRs con código ilegible dentro de nuestra DoD. |
 
 * **Fotos y evidencias:**
 ![Review](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles1.jpeg)
