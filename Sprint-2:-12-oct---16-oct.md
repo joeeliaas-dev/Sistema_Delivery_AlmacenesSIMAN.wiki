@@ -1,44 +1,25 @@
-# Sprint 2: 12 al 16 de octubre
-**Equipo:** Los Linuxeros
-
+# Sprint 2 (12 al 16 de octubre) 
 ---
 
 ## 1. Sprint Planning
-* **Sesión y Fecha:** Sesión 1 (Domingo 4 de octubre) | **Timebox:** Máx. 2 horas
-* **¿Por qué es valioso este sprint? (Sprint Goal):**
-  > *El motorista podrá ver en el celulcar la lsita de entregas pendientes filtrada por su ID y marcar cada envío como "entregado" o "fallido", con el cambio reflejado en Firebase.*
-* **¿Qué se puede hacer? (Seleccionado por los Developers según el "Clima de Ayer"):**
-  * **Capacidad asumida:** 3 historias / 3 puntos.
-  * `HU-3`: Visualización de itinerario —  | Revisor DoD: Cristian González*
-    * **Criterios de aceptación:**
-      1. Dado que la app móvil está conectada a Firebase, cuando el motorista carga la pantalla principal, entonces visualiza una lista plana de entregas pendientes.
-      2. Dado que hay varios motoristas simulados, cuando el usuario entra, entonces la lista filtra y muestra solo los paquetes asignados a su ID.
-      3. Dado que se pierde la conexión a internet, cuando el motorista abre la app, entonces el sistema carga la última lista guardada en caché.
-  * `HU-4`: Reporte de anomalías —  | Revisor DoD: Joel Elías*
-    * **Criterios de aceptación:**
-      1. Dado un paquete en estado pendiente, cuando el motorista presiona “fallido”, entonces el estado se actualiza en Firebase.
-      2. Dado un reporte exitoso, cuando la base de datos confirma el cambio, entonces la app notifica al usuario del éxito de la acción.
-      3. Dado que el botón fue presionado, cuando la pantalla se recarga, entonces el pedido desaparece visualmente de la lista de pendientes.
-  * `HU-5`: Confirmación de entrega —  | Revisor DoD: Andrea Torres*
-    * **Criterios de aceptación:**
-      1. Dado una entrega exitosa, cuando el motorista presiona “entregado”, entonces el estado cambia a “entregado” en la base central.
-      2. Dado que el estado se actualiza, cuando el motorista vuelve a la vista principal, entonces el envío ya no es visible en su itinerario.
-      3. Dado un fallo de red, cuando el motorista confirma la entrega, entonces la app encola el cambio para enviarlo a Firebase al recuperar señal.
-* **¿Cómo se hará el trabajo?:** Tareas descompuestas a $\le$ 1 día en el [Tablero Kanban](https://canva.link/vu11a91j04e2kfs).
 
----
-
-## 2. Bitácora de Daily Scrum (Sincronización de 15 min)
-| Día | ¿En ruta al Sprint Goal? | Coordinación para las próximas 24h | Impedimentos detectados |
-| :--- | :---: | :--- | :--- |
-| **Lunes** | Sí | [Acuerdo del equipo] | Ninguno |
-| **Martes** | Sí | [Acuerdo del equipo] | [Si hubo bloqueo] |
-| **Miércoles** | Riesgo | [Ajuste del plan tras check-in de medio sprint] | [Si hubo bloqueo] |
-| **Jueves** | Sí | [Cierre de pruebas cruzadas y PRs] | Ninguno |
-
-* **Fotos y evidencias:**
-![Review](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles1.jpeg)
-![alt](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles2.jpeg)
+- **Sesión y Fecha:** Sesión 1 (Lunes 12 de octubre) | **Timebox:** Máx. 2 horas
+- **¿Por qué es valioso este sprint? (Sprint Goal):**
+  > *El motorista podrá tomar una foto de evidencia, agregar firma y comentarios al marcar un pedido como "entregado", y el despachador verá el progreso de la operación en una web publicada en Firebase Hosting.*
+- **¿Qué se puede hacer? (Seleccionado por los Developers según el "Clima de Ayer"):**
+  - **Capacidad asumida:** 2 historias / 3-4 puntos.
+  - `HU-8`: Evidencia fotográfica — | Revisor DoD: Andrés Sura*
+    - **Criterios de aceptación:**
+      - a. *Dado* un pedido en ruta, *cuando* el motorista presiona "Entregado" y acepta la foto, *entonces* la app la comprime, la sube a Firebase Storage y guarda la URL (`evidencia_url`) y la `fecha_evidencia` en el pedido correcto.
+      - b. *Dado* que el motorista cancela la cámara o la subida falla, *cuando* vuelve al detalle del pedido, *entonces* el estado se mantiene sin cambios y no se marca como "entregado".
+      - c. *Dado* que el motorista niega el permiso de cámara, *cuando* presiona "Entregado", *entonces* la app muestra un mensaje que explica por qué se necesita y cómo habilitarlo.
+      - d. *Dado* que la foto está confirmada, *cuando* el motorista completa la firma (obligatoria) y los comentarios (opcionales, máx. 200 caracteres), *entonces* el estado cambia a "entregado" en Firebase.
+  - `HU-6`: Monitoreo de la operación — | Revisor DoD: Jonathan López*
+    - **Criterios de aceptación:**
+      - a. *Dado* que el despachador abre el dashboard en Firebase Hosting, *cuando* la página carga, *entonces* lee los pedidos desde Firebase y muestra el conteo de entregados vs. pendientes (los fallidos en una métrica aparte).
+      - b. *Dado* que un motorista cambia un estado desde la app, *cuando* el despachador mira el panel, *entonces* los números y la evidencia se actualizan sin recargar.
+      - c. *Dado* que el panel pierde conexión con Firebase, *cuando* los datos dejan de ser en tiempo real, *entonces* muestra una etiqueta roja de "Desconectado".
+- **¿Cómo se hará el trabajo?:** Tareas descompuestas a ≤ 1 día en el [Tablero Kanban](https://canva.link/vu11a91j04e2kfs). 
 ---
 
 ## 3. Sprint Review
