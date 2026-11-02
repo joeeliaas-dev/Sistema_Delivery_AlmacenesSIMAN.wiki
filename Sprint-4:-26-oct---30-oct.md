@@ -38,7 +38,7 @@
 
 ## 3. Sprint Review
 
-- **Sesión y Fecha:** Sesión 1 (Viernes 30 de octubre) | **Timebox:** Máx. 1 hora
+- **Sesión y Fecha:** Sesión 2 (Viernes 30 de octubre) | **Timebox:** Máx. 1 hora
 - **Historias Terminadas (100% DoD):** `HU-1`, `HU-12`, `HU-11`
 - **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna
 - **Feedback de interesados y ajustes al Product Backlog:**
@@ -49,7 +49,7 @@
 
 ## 4. Sprint Retrospective
 
-- **Sesión y Fecha:** Sesión 1 (Viernes 30 de octubre) | **Timebox:** Máx. 45 minutos
+- **Sesión y Fecha:** Sesión 3 (Viernes 30 de octubre) | **Timebox:** Máx. 45 minutos
 - **Diagnóstico rápido:**
   - i. *Tiempo desde la idea hasta el usuario:* 5 días (del 26 al 30 de octubre).
   - ii. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* Se aplicó la mejora acordada en el Sprint 3. La revisión por pares incluyó preguntar qué datos lee cada consulta, y las pruebas manuales las hizo un integrante distinto al autor del código.
