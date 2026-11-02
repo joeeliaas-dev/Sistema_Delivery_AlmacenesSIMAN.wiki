@@ -48,7 +48,7 @@
 * **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna.
 * **Feedback de interesados y ajustes al Product Backlog:**
   * * 1. Al usar la app en vivo se comprobó que el motorista ve su lista filtrada por ID y que los botones “fallido” y “entregado” cambian el estado del pedido. Se observó que parte de la lógica y los datos de prueba dependían de un script local (pedidos.py) y no de Firebase.
-     * 2. Ajuste al backlog: el Sprint 2 incluye corregir la base de datos puesta en Firebase, y se priorizan HU-6 (Monitoreo de la operación) y HU-8 (Evidencia fotográfica), que dependen de los botones de estado de HU-4/HU-5. *
+    * 2. Ajuste al backlog: el Sprint 2 incluye corregir la base de datos puesta en Firebase, y se priorizan HU-6 (Monitoreo de la operación) y HU-8 (Evidencia fotográfica), que dependen de los botones de estado de HU-4/HU-5. *
 
 ---
 
