@@ -28,6 +28,7 @@
 
 * **Fotos y evidencias:**
 ![Review](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles1.jpeg)
+![alt](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles2.jpeg)
 ---
 
 ## 3. Sprint Review
