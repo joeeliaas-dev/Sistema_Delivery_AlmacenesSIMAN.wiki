@@ -14,12 +14,12 @@
       1. Dado que la app móvil está conectada a Firebase, cuando el motorista carga la pantalla principal, entonces visualiza una lista plana de entregas pendientes.
       2. Dado que hay varios motoristas simulados, cuando el usuario entra, entonces la lista filtra y muestra solo los paquetes asignados a su ID.
       3. Dado que se pierde la conexión a internet, cuando el motorista abre la app, entonces el sistema carga la última lista guardada en caché.
-* `HU-4`: Reporte de anomalías —  | Revisor DoD: Joel Elías*
+  * `HU-4`: Reporte de anomalías —  | Revisor DoD: Joel Elías*
     * **Criterios de aceptación:**
       1. Dado un paquete en estado pendiente, cuando el motorista presiona “fallido”, entonces el estado se actualiza en Firebase.
       2. Dado un reporte exitoso, cuando la base de datos confirma el cambio, entonces la app notifica al usuario del éxito de la acción.
       3. Dado que el botón fue presionado, cuando la pantalla se recarga, entonces el pedido desaparece visualmente de la lista de pendientes.
-* `HU-5`: Confirmación de entrega —  | Revisor DoD: Andrea Torres*
+  * `HU-5`: Confirmación de entrega —  | Revisor DoD: Andrea Torres*
     * **Criterios de aceptación:**
       1. Dado una entrega exitosa, cuando el motorista presiona “entregado”, entonces el estado cambia a “entregado” en la base central.
       2. Dado que el estado se actualiza, cuando el motorista vuelve a la vista principal, entonces el envío ya no es visible en su itinerario.
