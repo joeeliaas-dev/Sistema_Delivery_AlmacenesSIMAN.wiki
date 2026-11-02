@@ -27,6 +27,15 @@
 
 ---
 
+## 2. Bitácora de Daily Scrum – Sprint 4
+
+| Día y fecha | ¿En ruta al Sprint Goal? | Ajustes al plan de las próximas 24 horas (Coordinación entre Developers) | Impedimentos detectados (Para resolver después del Daily) |
+| :--- | :---: | :--- | :--- |
+| **Día 1 (Lun 26/10)** | Sí | Tras la Sprint Planning, iniciamos la interfaz de carga e importación masiva de pedidos desde archivo CSV hacia Firebase (**Flujo A**) y la lógica de lectura/validación previa del archivo (**Flujo B**). | **Defecto 2 detectado:** Al probar con archivos provenientes de Excel, las direcciones con comas (ej. *"Col. Escalón, Calle 5, San Salvador"*) parten la fila desplazando teléfono y nombre del cliente, y las tildes/letra ñ se ven con símbolos raros. |
+| **Día 2 (Mar 27/10)** | En riesgo | Ajustamos la lectura del CSV usando una librería en lugar de separar texto a mano por comas, fijamos la codificación UTF-8 y agregamos la prueba unitaria del **Flujo B** (10 filas con 2 incompletas, archivo vacío y direcciones con comillas, tildes y ñ). | **Defecto 1 detectado:** Los pedidos importados sí llegan a Firebase, pero no aparecen en la tabla de pendientes del despachador porque la importación guarda `"Pendiente"` con mayúscula y la tabla filtra por `"pendiente"` en minúscula. |
+| **Día 3 (Mié 28/10)** | En riesgo | Resolvemos el acoplamiento de nombres de estado creando una sola constante compartida para los estados del pedido y ajustando la prueba de integración del **Flujo A** (20 pedidos importados). Hoy integramos Firebase Authentication (**Flujo C**) y el control de acceso por roles (**Flujo D**). | **Defecto 3 detectado (El más grave del sprint):** En las pruebas manuales, descubrimos que la restricción por roles solo ocultaba botones del menú; si un motorista escribía directamente la URL del panel del despachador, la página cargaba y mostraba los pedidos. |
+| **Día 4 (Jue 29/10)** | Sí | Reforzamos las reglas de seguridad de Firebase y la lógica de rutas para rechazar lecturas con el rol equivocado (**Flujo D**). Ejecutamos las pruebas manuales cruzadas (quien programó la carga del CSV prueba roles, quien programó roles prueba la importación, y verificamos que los botones de Waze y Google Maps de la `HU-11` no se rompieron con los cambios de sesión). | Ninguno. Las pruebas automatizadas de los Flujos A, B, C y D pasan en verde y el despliegue continuo (CD) se ejecuta sin errores. Listos para la Sprint Review 4 de mañana. |
+
 ## 3. Sprint Review
 
 - **Sesión y Fecha:** Sesión 1 (Viernes 30 de octubre) | **Timebox:** Máx. 1 hora
