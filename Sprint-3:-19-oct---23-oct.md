@@ -29,6 +29,15 @@
 
 ---
 
+## 2. Bitácora de Daily Scrum – Sprint 3
+
+| Día y fecha | ¿En ruta al Sprint Goal? | Ajustes al plan de las próximas 24 horas (Coordinación entre Developers) | Impedimentos detectados (Para resolver después del Daily) |
+| :--- | :---: | :--- | :--- |
+| **Día 1 (Lun 19/10)** | Sí | Tras la Sprint Planning, iniciamos la programación del script que lee direcciones y agrupa paquetes cercanos en bloques (**Flujo B**) con su prueba unitaria (20 pedidos de distintas zonas sin duplicados), además de la interfaz de la tabla de pendientes, sin asignar y el menú de motoristas (`HU-2`). | **Defecto 1 detectado:** Los pedidos creados después de las 6:00 p. m. aparecen como del día siguiente en la vista web porque Firebase guarda las fechas en UTC y el filtro no convierte a la hora de El Salvador (UTC-6). |
+| **Día 2 (Mar 20/10)** | En riesgo | Ajustamos el filtro de la vista web (**Flujo D**) a la zona horaria de El Salvador (UTC-6) y agregamos la prueba unitaria con pedidos de borde (5:50 p. m. y 6:10 p. m.). Hoy conectaremos la asignación manual y por bloque de un clic (`HU-9`) desde el panel web hacia Firebase y la app (**Flujo A**). | **Defecto 2 detectado:** El menú desplegable de asignación lee todos los usuarios con rol “motorista” sin validar si están activos, permitiendo asignar paquetes a alguien que no está trabajando ese día. |
+| **Día 3 (Mié 21/10)** | En riesgo | Corregimos la consulta del menú y la prueba de integración del **Flujo A** para incluir un motorista inactivo y comprobar que no reciba asignaciones. Hoy integramos la optimización de rutas por zona con la API de Geopify (**Flujo C**) usando respuestas simuladas (*mocks*) para no agotar el límite de consultas de la API. | En las pruebas manuales cruzadas en iOS se detectó el **Defecto 3:** si el motorista no tiene la app de Waze instalada, el botón de navegación en la tarjeta del pedido no hace nada. |
+| **Día 4 (Jue 22/10)** | Sí | Ejecutamos la prueba final de integración con la API real de Geopify y completamos las pruebas manuales cruzadas entre pares (quien programó la interfaz de la `HU-2` prueba el botón de bloque de la `HU-9`, y viceversa, probando en Android e iOS). Acordamos dejar como tarea para el Sprint 4 abrir el enlace web de Waze cuando la app no esté instalada. | Ninguno. Todas las pruebas unitarias y de integración (Flujos A, B, C y D) y el despliegue continuo (CD) corren sin errores. Listos para la Sprint Review de mañana. |
+
 ## 3. Sprint Review
 
 - **Sesión y Fecha:** Sesión 1 (Viernes 23 de octubre) | **Timebox:** Máx. 1 hora
