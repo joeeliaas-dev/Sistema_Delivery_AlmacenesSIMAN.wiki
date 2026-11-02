@@ -26,6 +26,8 @@
 | **Miércoles** | Riesgo | [Ajuste del plan tras check-in de medio sprint] | [Si hubo bloqueo] |
 | **Jueves** | Sí | [Cierre de pruebas cruzadas y PRs] | Ninguno |
 
+* **Fotos y evidencias:**
+![alt](url)
 ---
 
 ## 3. Sprint Review
