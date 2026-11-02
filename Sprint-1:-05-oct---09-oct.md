@@ -43,7 +43,6 @@
 
 ## 3. Sprint Review
 * **Sesión y Fecha:** Sesión 1 (Viernes 9 de octubre) | **Timebox:** Máx. 1 hora
-* **URL inspeccionada en vivo:** [Enlace a Firebase Hosting]
 * **Historias Terminadas (100% DoD):** `HU-3`, `HU-4`, `HU-5`
 * **Historias NO Terminadas (Vuelven al Product Backlog):** Ninguna.
 * **Feedback de interesados y ajustes al Product Backlog:**
