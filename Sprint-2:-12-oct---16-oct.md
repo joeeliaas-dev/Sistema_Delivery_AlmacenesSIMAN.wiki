@@ -1,4 +1,4 @@
-# Sprint 1: 5 al 9 de octubre
+# Sprint 2: 12 al 16 de octubre
 **Equipo:** Los Linuxeros
 
 ---
