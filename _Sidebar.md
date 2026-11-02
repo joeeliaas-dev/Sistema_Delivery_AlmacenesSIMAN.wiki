@@ -4,7 +4,6 @@
 * [[Métricas y deuda|Métricas de flujo y deuda técnica]]
 
 ### Ejecución por sprints
-* [[Sprint 0|Sprint 0: esqueleto caminante]]
 * [[Sprint 1|Sprint 1: 05 oct - 09 oct]]
 * [[Sprint 2|Sprint 2: 12 oct - 16 oct]]
 * [[Sprint 3|Sprint 3: 19 oct - 23 oct]]
