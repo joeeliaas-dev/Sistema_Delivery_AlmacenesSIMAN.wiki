@@ -1,5 +1,4 @@
 ### Proyecto Delivery SIMAN
-* [[Home|Inicio y acuerdos (DoD)]]
 * [[Estándares y pruebas|estándares técnicos y CI/CD]]
 * [[Métricas y deuda|Métricas de flujo y deuda técnica]]
 
