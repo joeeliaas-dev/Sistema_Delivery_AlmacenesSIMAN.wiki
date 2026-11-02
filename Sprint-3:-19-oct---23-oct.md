@@ -40,7 +40,7 @@
 
 ## 3. Sprint Review
 
-- **Sesión y Fecha:** Sesión 1 (Viernes 23 de octubre) | **Timebox:** Máx. 1 hora
+- **Sesión y Fecha:** Sesión 2 (Viernes 23 de octubre) | **Timebox:** Máx. 1 hora
 - **URL inspeccionada en vivo:** [Enlace de Firebase Hosting](#)
 - **Historias Terminadas (100% DoD):** `HU-2`, `HU-9`, `HU-6`
 - **Historias NO Terminadas (Vuelven al Product Backlog):** `HU-11` (parcial). Los botones de Waze y Google Maps ya están en la tarjeta del pedido, pero falta abrir el enlace web de Waze cuando la app no esté instalada. Pasa al Sprint 4.
@@ -52,7 +52,7 @@
 
 ## 4. Sprint Retrospective
 
-- **Sesión y Fecha:** Sesión 1 (Viernes 23 de octubre) | **Timebox:** Máx. 45 minutos
+- **Sesión y Fecha:** Sesión 3 (Viernes 23 de octubre) | **Timebox:** Máx. 45 minutos
 - **Diagnóstico rápido:**
   - i. *Tiempo desde la idea hasta el usuario:* 5 días (del 19 al 23 de octubre).
   - ii. *¿Qué cambió en nuestro proceso tras la retrospectiva anterior?:* Se aplicó la mejora acordada en el Sprint 2: las pruebas de integración de los flujos y el DoD actualizado, con revisión por pares y pruebas manuales hechas por alguien distinto al autor. Además, la primera tarea del sprint fue corregir el CD (deploy) del repositorio.
