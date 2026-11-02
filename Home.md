@@ -9,7 +9,6 @@
 ---
 
 ## Responsabilidades del Scrum Team
-*(Sin jerarquías internas)*
 * **Product Owner:** Andrea Torres — Maximiza el valor y ordena el Product Backlog.
 * **Scrum Master:** Joel Elías — Cuida la efectividad del marco y remueve impedimentos.
 * **QA:** Cristián González - Revisa y se asegura de la calidad
