@@ -1,6 +1,5 @@
 ### Proyecto Delivery SIMAN
 * [[Estándares y pruebas|estándares técnicos y CI/CD]]
-* [[Métricas y deuda|Métricas de flujo y deuda técnica]]
 
 ### Ejecución por sprints
 * [[Sprint 1|Sprint 1: 05 oct - 09 oct]]
