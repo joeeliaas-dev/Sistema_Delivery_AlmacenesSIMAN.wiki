@@ -37,9 +37,6 @@
 | **Día 3 (Mié 07/10)** | En riesgo | Acordamos refactorizar las funciones confusas y aplicar estrictamente la revisión por pares (*Code Review*): ningún PR se aprueba si el código no es legible por sí solo. Iniciamos pruebas de sincronización hacia Firebase (**Flujo C**). | **Defecto 1 detectado:** Depender de `pedidos.py` hace que el sistema solo corra en una computadora local, poniendo en riesgo el criterio 3 de la DoD (tener la web desplegada y accesible en la nube). |
 | **Día 4 (Jue 08/10)** | Sí | Reemplazamos el uso local por la lectura/escritura contra Firebase y ejecutamos las pruebas manuales cruzadas (un integrante distinto al autor verifica en simulador móvil el diseño *responsive*, la barra de progreso y los filtros de búsqueda). | Ninguno. Queda pendiente formalizar en la Retrospectiva de mañana el bloqueo definitivo a scripts locales y a PRs con código ilegible dentro de nuestra DoD. |
 
-* **Fotos y evidencias:**
-![Review](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles1.jpeg)
-![alt](https://github.com/joeeliaas-dev/Sistema_Delivery_AlmacenesSIMAN/blob/main/img-daily/Agiles2.jpeg)
 ---
 
 ## 3. Sprint Review
